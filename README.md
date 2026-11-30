@@ -3,11 +3,10 @@ proyecto de frontendLOS_DESENBOCADOS
 
 | Nombre | Rol ágil |
 
-|Omar Grimaldy|Product Owner|
-|Juan Ramos| Developer|
-|Diego Cea|Scrum Master|
-|Francisco Martinez|QA/TESTER|
-|Fabian Neira|Developer|
+|Omar Grimaldy|SM|
+|Juan Ramos| QA|
+|Francisco Martinez|Dev|
+|Fabian Neira|PO|
 -----------------------------------------------------
 
 Proyecto de Desarrollo de Frontend orientado al turismo
