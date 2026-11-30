@@ -9,6 +9,33 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="06_starter.css">
+    <style>
+        @media (max-width: 768px) {
+            .navbar {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                height: auto;
+                min-height: 80px;
+                gap: 0.75rem 1rem;
+                padding: 0.75rem 1rem;
+            }
+
+            .nav-links {
+                display: flex;
+                grid-column: 1 / -1;
+                grid-row: 2;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 0.75rem clamp(0.75rem, 4vw, 2rem);
+            }
+
+            .navbar > .btn {
+                grid-column: 2;
+                grid-row: 1;
+                padding: 0.6rem 1rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -25,6 +52,7 @@
             <a href="#rutas">Rutas</a>
             <a href="#comunidad">Comunidad</a>
             <a href="#contacto">Contacto</a>
+            <a href="aplicacion/">Aplicación</a>
         </nav>
         <button onclick="openModal('modal-login')" class="btn btn-primary">Acceder</button>
     </header>
