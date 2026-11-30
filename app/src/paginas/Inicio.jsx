@@ -64,7 +64,7 @@ export default function Inicio() {
         <ListaRutas rutas={rutas.slice(0, 3)} />
       )}
 
-      <Link to="/rutas" className="boton">
+      <Link to="/rutas" className="btn btn-primary boton-todas-rutas">
         Ver todas las rutas
       </Link>
     </>
