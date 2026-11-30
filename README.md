@@ -105,6 +105,11 @@ Fuente de información: https://www.inaturalist.org/
 
 https://trello.com/b/6a7dd26b8e693ac4aff6612d/losdesenbocados
 
+
 ## Enlace de despliegue
 
-Pendiente de publicación en GitHub Pages.
+- [Sitio web estático](https://fmartinez2026.github.io/LOS_DESENBOCADOS/)
+- [Aplicación React](https://fmartinez2026.github.io/LOS_DESENBOCADOS/aplicacion/)
+
+Aplicación publicada mediante GitHub Pages.
+
