@@ -9,7 +9,7 @@ export default function Encabezado() {
 
   return (
     <header className="navbar">
-      <nav className="nav-links">
+      <nav className="nav-links" aria-label="Navegación principal">
         {enlaces.map((enlace) => (
           <NavLink
             key={enlace.ruta}

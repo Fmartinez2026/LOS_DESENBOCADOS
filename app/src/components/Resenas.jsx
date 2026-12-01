@@ -1,6 +1,6 @@
 import FormularioResena from "./FormularioResena.jsx";
 import { useEffect, useState } from "react";
-import { API_URL } from "../api.js";
+import { fetchApi } from "../api.js";
 
 export default function Resenas({ rutaId }) {
   const [resenas, setResenas] = useState([]);
@@ -18,8 +18,8 @@ export default function Resenas({ rutaId }) {
       setError("");
 
       try {
-        const respuesta = await fetch(
-          `${API_URL}/resenas?rutaId=${rutaId}`,
+        const respuesta = await fetchApi(
+          `/resenas?rutaId=${rutaId}`,
           { signal: controlador.signal }
         );
 
@@ -55,7 +55,7 @@ export default function Resenas({ rutaId }) {
     setEliminandoId(id);
 
     try {
-      const respuesta = await fetch(`${API_URL}/resenas/${id}`, {
+      const respuesta = await fetchApi(`/resenas/${id}`, {
         method: "DELETE",
       });
 
@@ -65,7 +65,7 @@ export default function Resenas({ rutaId }) {
 
       setActualizacion((valor) => valor + 1);
     } catch {
-      setErrorEliminar("No se pudo eliminar la reseña.");
+      setErrorEliminar("No se pudo eliminar la reseña. Revisa que la API esté activa.");
     } finally {
       setEliminandoId(null);
     }

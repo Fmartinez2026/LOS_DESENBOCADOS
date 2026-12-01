@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import BannerPrincipal from "../components/BannerPrincipal.jsx";
 import ListaRutas from "../components/ListaRutas.jsx";
-import { API_URL } from "../api.js";
+import { fetchApi } from "../api.js";
 import Biodiversidad from "../components/Biodiversidad.jsx";
+import Clima from "../components/Clima.jsx";
 
 export default function Inicio() {
   const [rutas, setRutas] = useState([]);
@@ -15,7 +16,7 @@ export default function Inicio() {
 
     async function cargarRutas() {
       try {
-        const respuesta = await fetch(`${API_URL}/rutas`, {
+        const respuesta = await fetchApi("/rutas", {
           signal: controlador.signal,
         });
 
@@ -32,7 +33,9 @@ export default function Inicio() {
         setRutas(datos);
       } catch (err) {
         if (err.name !== "AbortError") {
-          setError("No se pudieron cargar las rutas. Revisa la API.");
+          setError(
+            "No se pudieron cargar las rutas. Inicia la API con npm run api o configura la API publicada."
+          );
         }
       } finally {
         if (!controlador.signal.aborted) {
@@ -69,6 +72,7 @@ export default function Inicio() {
         Ver todas las rutas
       </Link>
 
+      <Clima />
       <Biodiversidad/>
     </>
   );

@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import ListaEmprendimientos from "../components/ListaEmprendimientos.jsx";
-import { API_URL } from "../api.js";
+import { fetchApi } from "../api.js";
 
 export default function Emprendimientos() {
   const [emprendimientos, setEmprendimientos] = useState([]);
@@ -14,8 +14,8 @@ export default function Emprendimientos() {
 
     async function cargarEmprendimientos() {
       try {
-        const respuesta = await fetch(
-          `${API_URL}/emprendimientos`,
+        const respuesta = await fetchApi(
+          "/emprendimientos",
           { signal: controlador.signal }
         );
 
@@ -32,7 +32,9 @@ export default function Emprendimientos() {
         setEmprendimientos(datos);
       } catch (err) {
         if (err.name !== "AbortError") {
-          setError("No se pudieron cargar los emprendimientos. Revisa la API.");
+          setError(
+            "No se pudieron cargar los emprendimientos. Inicia la API con npm run api o configura la API publicada."
+          );
         }
       } finally {
         if (!controlador.signal.aborted) {
@@ -64,7 +66,7 @@ export default function Emprendimientos() {
       <div className="section-inner">
         <header className="section-header">
           <p className="subtitle">Comunidad local</p>
-          <h2>Emprendimientos de La Araucanía</h2>
+          <h1>Emprendimientos de La Araucanía</h1>
           <p>Conoce y apoya iniciativas locales de la región.</p>
         </header>
 
@@ -80,6 +82,7 @@ export default function Emprendimientos() {
           <>
             <div
               className="filtros"
+              role="group"
               aria-label="Filtrar emprendimientos por categoría"
             >
               <button

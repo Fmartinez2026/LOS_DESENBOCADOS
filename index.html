@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ecorutas La Araucanía | Los Desenvocados</title>
-    <script src="js/main.js" defer></script>
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="06_starter.css">
+    <link rel="stylesheet" href="css/06_starter.css">
     <style>
         @media (max-width: 768px) {
             .navbar {
@@ -38,6 +36,7 @@
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
 
     <!-- Navegación Fija -->
     <header class="navbar">
@@ -48,15 +47,16 @@
                 <strong>Los Desenvocados</strong>
             </div>
         </a>
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="Navegación principal del sitio">
             <a href="#rutas">Rutas</a>
             <a href="#comunidad">Comunidad</a>
             <a href="#contacto">Contacto</a>
-            <a href="aplicacion/">Aplicación</a>
+            <a href="./aplicacion/">Aplicación</a>
         </nav>
         <button onclick="openModal('modal-login')" class="btn btn-primary">Acceder</button>
     </header>
 
+    <main id="contenido-principal">
     <!-- Sección 1: Hero Principal con Parallax -->
     <section class="hero-section">
         <div class="hero-layout">
@@ -75,13 +75,13 @@
                 <h2>¿QUÉ DESEAS HACER?</h2>
                 <ul class="action-grid">
                     <li>
-                        <div onclick="openModal('modal-publicar')" class="action-card">
+                        <button type="button" onclick="openModal('modal-publicar')" class="action-card">
                             <div class="action-icon">📢</div>
                             <div class="action-info">
                                 <strong>Publicar Anuncio</strong>
                                 <span>Comparte tu ecoruta</span>
                             </div>
-                        </div>
+                        </button>
                     </li>
                     <li>
                         <a href="#rutas" class="action-card">
@@ -93,22 +93,22 @@
                         </a>
                     </li>
                     <li>
-                        <div onclick="openModal('modal-ajustes')" class="action-card">
+                        <button type="button" onclick="openModal('modal-ajustes')" class="action-card">
                             <div class="action-icon">⚙️</div>
                             <div class="action-info">
                                 <strong>Ajustes</strong>
                                 <span>Configuración</span>
                             </div>
-                        </div>
+                        </button>
                     </li>
                     <li>
-                        <div onclick="openModal('modal-login')" class="action-card">
+                        <button type="button" onclick="openModal('modal-login')" class="action-card">
                             <div class="action-icon">🔑</div>
                             <div class="action-info">
                                 <strong>Ingresar</strong>
                                 <span>Accede a tu cuenta</span>
                             </div>
-                        </div>
+                        </button>
                     </li>
                 </ul>
             </aside>
@@ -138,21 +138,8 @@
                         <section class="clima" aria-labelledby="titulo-clima">
                             <h4 id="titulo-clima">Clima actual</h4>
                             <p class="clima-ubicacion">Referencia climática: Icalma</p>
-                            <p id="estado" aria-live="polite">Sin datos aún.</p>
-                            <button
-                                type="button"
-                                id="btn-toggle-clima"
-                                aria-expanded="false"
-                                aria-controls="detalle-clima"
-                            >
-                                Ver detalle del clima
-                            </button>
-                            <div id="detalle-clima" hidden>
-                                <p>Temperatura: <strong id="temperatura">--</strong></p>
-                                <p>Viento: <strong id="viento">--</strong></p>
-                                <p>Cielo: <strong id="cielo">--</strong></p>
-                                <p id="aviso-clima" hidden></p>
-                            </div>
+                            <p>Consulta las condiciones actuales de Icalma en la aplicación.</p>
+                            <a href="./aplicacion/#/">Ver clima actualizado</a>
                         </section>
                         <div class="route-footer">
                             <span class="route-loc"><i class="fa-solid fa-location-dot"></i> Icalma, Lonquimay</span>
@@ -165,7 +152,7 @@
                 <article class="route-card">
                     <div class="route-img-wrapper">
                         <span class="route-badge route-badge--park"><i class="fa-solid fa-leaf"></i> Parque Nacional</span>
-                        <img src="https://pewenmapu.cl/wp-content/uploads/2025/04/Trekking-Sendero-Sierra-Nevada-Turismo-Pewen-Mapu-Melipeuco-4.jpg" alt="Conguillio">
+                        <img src="https://pewenmapu.cl/wp-content/uploads/2025/04/Trekking-Sendero-Sierra-Nevada-Turismo-Pewen-Mapu-Melipeuco-4.jpg" alt="Sendero y bosque del Parque Nacional Conguillío">
                     </div>
                     <div class="route-content">
                         <span class="route-cat">Trekking</span>
@@ -210,12 +197,12 @@
                 <div class="features-grid">
                     <div class="feature-box">
                         <i class="fa-solid fa-seedling feature-icon feature-icon--accent"></i>
-                        <h4>Huella Cero</h4>
+                        <h3>Huella Cero</h3>
                         <p class="feature-description">Prácticas sin impacto de carbono.</p>
                     </div>
                     <div class="feature-box">
                         <i class="fa-solid fa-hands-holding-circle feature-icon feature-icon--primary"></i>
-                        <h4>Comercio Justo</h4>
+                        <h3>Comercio Justo</h3>
                         <p class="feature-description">El 100% de los ingresos van al local.</p>
                     </div>
                 </div>
@@ -231,20 +218,20 @@
         <div class="section-inner contact-layout">
             <!-- Formulario -->
             <div class="contact-box">
-                <h3>Conversemos</h3>
+                <h2>Conversemos</h2>
                 <p>¿Tienes dudas sobre cómo publicar tu ecoruta o quieres formar una alianza con nosotros?</p>
                 <form onsubmit="handleForm(event, '', '¡Mensaje enviado correctamente! Te responderemos pronto.')">
                     <div class="form-group">
-                        <label>Nombre Completo</label>
-                        <input type="text" class="form-input" required placeholder="Tu nombre">
+                        <label for="contacto-nombre">Nombre Completo</label>
+                        <input id="contacto-nombre" type="text" class="form-input" required placeholder="Tu nombre">
                     </div>
                     <div class="form-group">
-                        <label>Correo Electrónico</label>
-                        <input type="email" class="form-input" required placeholder="correo@ejemplo.cl">
+                        <label for="contacto-correo">Correo Electrónico</label>
+                        <input id="contacto-correo" type="email" class="form-input" required placeholder="correo@ejemplo.cl">
                     </div>
                     <div class="form-group">
-                        <label>Mensaje</label>
-                        <textarea class="form-input form-textarea" rows="3" required placeholder="Cuéntanos..."></textarea>
+                        <label for="contacto-mensaje">Mensaje</label>
+                        <textarea id="contacto-mensaje" class="form-input form-textarea" rows="3" required placeholder="Cuéntanos..."></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary btn-full">Enviar Mensaje</button>
                 </form>
@@ -252,7 +239,7 @@
 
             <!-- Acordeón FAQ -->
             <div class="faq-accordion">
-                <h3 class="faq-heading">Preguntas Frecuentes</h3>
+                <h2 class="faq-heading">Preguntas Frecuentes</h2>
                 
                 <details>
                     <summary>¿Tiene algún costo publicar mi negocio? <i class="fa-solid fa-chevron-down faq-chevron"></i></summary>
@@ -271,6 +258,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -284,53 +272,53 @@
          VENTANAS MODALES
          ============================================================ -->
     
-    <div id="modal-login" class="modal-overlay">
-        <div class="modal-box">
-            <button class="modal-close" onclick="closeModal('modal-login')"><i class="fa-solid fa-xmark"></i></button>
+    <div id="modal-login" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-login-title">
+            <button type="button" class="modal-close" aria-label="Cerrar inicio de sesión" onclick="closeModal('modal-login')"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             <div class="modal-header">
                 <i class="fa-solid fa-key"></i>
-                <h3>Iniciar Sesión</h3>
+                <h3 id="modal-login-title">Iniciar Sesión</h3>
                 <p>Accede para gestionar tus ecorutas.</p>
             </div>
             <form onsubmit="handleForm(event, 'modal-login', '¡Sesión iniciada con éxito!')">
-                <div class="form-group"><label>Correo Electrónico</label><input type="email" class="form-input" required placeholder="usuario@araucania.cl"></div>
-                <div class="form-group"><label>Contraseña</label><input type="password" class="form-input" required placeholder="••••••••"></div>
+                <div class="form-group"><label for="login-correo">Correo Electrónico</label><input id="login-correo" type="email" class="form-input" required placeholder="usuario@araucania.cl"></div>
+                <div class="form-group"><label for="login-clave">Contraseña</label><input id="login-clave" type="password" class="form-input" required placeholder="••••••••"></div>
                 <button type="submit" class="btn btn-primary btn-full">Ingresar</button>
             </form>
         </div>
     </div>
 
-    <div id="modal-publicar" class="modal-overlay">
-        <div class="modal-box">
-            <button class="modal-close" onclick="closeModal('modal-publicar')"><i class="fa-solid fa-xmark"></i></button>
+    <div id="modal-publicar" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-publicar-title">
+            <button type="button" class="modal-close" aria-label="Cerrar formulario de publicación" onclick="closeModal('modal-publicar')"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             <div class="modal-header">
                 <i class="fa-solid fa-bullhorn"></i>
-                <h3>Publicar Anuncio</h3>
+                <h3 id="modal-publicar-title">Publicar Anuncio</h3>
                 <p>Únete al directorio sustentable.</p>
             </div>
             <form onsubmit="handleForm(event, 'modal-publicar', '¡Tu anuncio está en revisión para publicarse!')">
-                <div class="form-group"><label>Nombre del Negocio</label><input type="text" class="form-input" required placeholder="Ej. Trekking Volcán Llaima"></div>
-                <div class="form-group"><label>Ubicación</label><input type="text" class="form-input" required placeholder="Ej. Pucón, Curacautín..."></div>
+                <div class="form-group"><label for="publicar-nombre">Nombre del Negocio</label><input id="publicar-nombre" type="text" class="form-input" required placeholder="Ej. Trekking Volcán Llaima"></div>
+                <div class="form-group"><label for="publicar-ubicacion">Ubicación</label><input id="publicar-ubicacion" type="text" class="form-input" required placeholder="Ej. Pucón, Curacautín..."></div>
                 <button type="submit" class="btn btn-primary btn-full">Enviar Solicitud</button>
             </form>
         </div>
     </div>
 
-    <div id="modal-ajustes" class="modal-overlay">
-        <div class="modal-box">
-            <button class="modal-close" onclick="closeModal('modal-ajustes')"><i class="fa-solid fa-xmark"></i></button>
+    <div id="modal-ajustes" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-ajustes-title">
+            <button type="button" class="modal-close" aria-label="Cerrar ajustes" onclick="closeModal('modal-ajustes')"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             <div class="modal-header">
                 <i class="fa-solid fa-gear settings-icon"></i>
-                <h3>Ajustes</h3>
+                <h3 id="modal-ajustes-title">Ajustes</h3>
             </div>
             <form onsubmit="handleForm(event, 'modal-ajustes', 'Configuración guardada.')">
                 <div class="form-group settings-option">
-                    <label class="settings-option-label">Recibir Notificaciones</label>
-                    <input type="checkbox" class="settings-checkbox" checked>
+                    <label for="ajustes-notificaciones" class="settings-option-label">Recibir Notificaciones</label>
+                    <input id="ajustes-notificaciones" type="checkbox" class="settings-checkbox" checked>
                 </div>
                 <div class="form-group settings-language">
-                    <label>Idioma Preferido</label>
-                    <select class="form-input">
+                    <label for="ajustes-idioma">Idioma Preferido</label>
+                    <select id="ajustes-idioma" class="form-input">
                         <option>Español (Chile)</option>
                         <option>English</option>
                     </select>
@@ -345,8 +333,20 @@
     </div>
 
     <script>
-        function openModal(modalId) { document.getElementById(modalId).classList.add('active'); }
-        function closeModal(modalId) { document.getElementById(modalId).classList.remove('active'); }
+        let modalTrigger;
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modalTrigger = document.activeElement;
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            modal.querySelector('button').focus();
+        }
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            if (modalTrigger) modalTrigger.focus();
+        }
         
         function showToast(message) {
             const toast = document.getElementById('toast');
@@ -364,9 +364,16 @@
 
         window.onclick = function(event) {
             if (event.target.classList.contains('modal-overlay')) {
-                event.target.classList.remove('active');
+                closeModal(event.target.id);
             }
         }
+
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modal = document.querySelector('.modal-overlay.active');
+                if (modal) closeModal(modal.id);
+            }
+        });
     </script>
 </body>
 </html>

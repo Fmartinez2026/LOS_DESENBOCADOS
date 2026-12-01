@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { API_URL } from "../api.js";
+import { fetchApi } from "../api.js";
 import Resenas from "../components/Resenas.jsx";
 
 export default function DetalleRuta() {
@@ -22,7 +22,7 @@ export default function DetalleRuta() {
       setRuta(null);
 
       try {
-        const respuesta = await fetch(`${API_URL}/rutas/${id}`, {
+        const respuesta = await fetchApi(`/rutas/${id}`, {
           signal: controlador.signal,
         });
 
@@ -39,7 +39,9 @@ export default function DetalleRuta() {
         setRuta(datos);
       } catch (err) {
         if (err.name !== "AbortError") {
-          setError("No se pudo cargar la ruta. Revisa la API.");
+          setError(
+            "No se pudo cargar la ruta. Inicia la API con npm run api o configura la API publicada."
+          );
         }
       } finally {
         if (!controlador.signal.aborted) {
@@ -55,17 +57,23 @@ export default function DetalleRuta() {
 
   if (cargando) {
     return (
-      <p className="estado" role="status">
-        Cargando detalle de la ruta...
-      </p>
+      <section className="content-section">
+        <div className="section-inner">
+          <h1>Detalle de la ruta</h1>
+          <p className="estado" role="status">Cargando detalle de la ruta...</p>
+        </div>
+      </section>
     );
   }
 
   if (error) {
     return (
-      <p className="estado error" role="alert">
-        {error}
-      </p>
+      <section className="content-section">
+        <div className="section-inner">
+          <h1>Detalle de la ruta</h1>
+          <p className="estado error" role="alert">{error}</p>
+        </div>
+      </section>
     );
   }
 
@@ -73,9 +81,8 @@ export default function DetalleRuta() {
     return (
       <section className="content-section">
         <div className="section-inner">
-          <p className="estado">
-            No existe una ruta con el número {id}.
-          </p>
+          <h1>Ruta no encontrada</h1>
+          <p className="estado">No encontrado: no existe una ruta con el número {id}.</p>
           <Link className="btn btn-primary" to="/rutas">
             Volver a las rutas
           </Link>

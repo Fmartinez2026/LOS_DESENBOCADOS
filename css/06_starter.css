@@ -6,8 +6,8 @@
             --bg-panel: rgba(11, 23, 16, 0.65);
             --bg-card: rgba(19, 38, 26, 0.6);
             --border-hover: rgba(216, 92, 39, 0.8);
-            --primary: #d85c27;
-            --primary-hover: #f27238;
+            --primary: #ff9b6b;
+            --primary-hover: #ffb18d;
             --accent: #10b981;
             --text-main: #ffffff;
             --text-muted: #9ca3af;
@@ -76,6 +76,7 @@
 
         .action-grid { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
         .action-card { cursor: pointer; display: flex; flex-direction: column; padding: 1.2rem; background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; color: var(--text-main); text-decoration: none; transition: all 0.4s; }
+        button.action-card { width: 100%; font: inherit; text-align: left; }
         .action-card:hover { transform: translateY(-5px); background: rgba(30, 50, 38, 0.6); border-color: var(--border-hover); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
         .action-icon { font-size: 1.8rem; margin-bottom: 0.8rem; transition: transform 0.4s; }
         .action-card:hover .action-icon { transform: scale(1.2) translateY(-3px); }
@@ -149,7 +150,7 @@
         /* Contacto y FAQ */
         .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
         .contact-box { background: var(--bg-card); padding: 2.5rem; border-radius: 24px; border: 1px solid rgba(255,255,255,0.05); }
-        .contact-box h3 { font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .contact-box h2 { font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 0.5rem; }
         .contact-box p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; }
 
         .faq-accordion details { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; margin-bottom: 1rem; padding: 1rem 1.5rem; cursor: pointer; transition: background 0.3s; }
@@ -196,3 +197,25 @@
         /* Media Queries */
         @media (max-width: 1024px) { .hero-layout, .community-layout, .contact-layout { grid-template-columns: 1fr; } .hero-card { padding-right: 0; text-align: center; } .badge { align-self: center; } .description { margin: 0 auto 2.5rem auto; } }
         @media (max-width: 768px) { .hero-card h1 { font-size: 3rem; } .nav-links { display: none; } .action-grid { grid-template-columns: 1fr; } }
+
+        a:focus-visible, button:focus-visible, input:focus-visible,
+        textarea:focus-visible, select:focus-visible, summary:focus-visible {
+            outline: 3px solid #fbbf24;
+            outline-offset: 3px;
+        }
+
+        .skip-link {
+            position: absolute;
+            z-index: 1001;
+            top: 0.5rem;
+            left: 0.5rem;
+            padding: 0.75rem 1rem;
+            transform: translateY(-160%);
+            border-radius: 0.5rem;
+            background: #fff;
+            color: #111;
+        }
+        .skip-link:focus { transform: translateY(0); }
+
+        .btn-primary { background: #963b17; color: #fff; }
+        .btn-primary:hover { background: #762d11; }

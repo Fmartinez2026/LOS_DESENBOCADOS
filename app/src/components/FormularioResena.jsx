@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { API_URL } from "../api.js";
+import { fetchApi } from "../api.js";
 
 export default function FormularioResena({ rutaId, onCreada }) {
   const [calificacion, setCalificacion] = useState("");
@@ -21,14 +21,14 @@ export default function FormularioResena({ rutaId, onCreada }) {
 
     setEnviando(true);
     try {
-      const respuesta = await fetch(`${API_URL}/resenas`, {
+      const respuesta = await fetchApi("/resenas", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           rutaId,
           calificacion: nota,
           comentario: comentario.trim(),
-          fecha: new Date().toISOString().slice(0, 10), // ajusta al formato de tu contrato
+          fecha: new Date().toISOString().slice(0, 10),
         }),
       });
       if (respuesta.status !== 201) {
@@ -40,7 +40,7 @@ export default function FormularioResena({ rutaId, onCreada }) {
       setComentario("");
       setMensaje("Reseña enviada");
     } catch {
-      setError("No se pudo enviar la reseña. ¿Está corriendo la API?");
+      setError("No se pudo enviar la reseña. Inicia la API con npm run api.");
     } finally {
       setEnviando(false);
     }
@@ -54,6 +54,7 @@ export default function FormularioResena({ rutaId, onCreada }) {
         type="number"
         min="1"
         max="5"
+        required
         value={calificacion}
         onChange={(e) => setCalificacion(e.target.value)}
       />
@@ -62,10 +63,11 @@ export default function FormularioResena({ rutaId, onCreada }) {
       <textarea
         id="comentario"
         value={comentario}
+        required
         onChange={(e) => setComentario(e.target.value)}
       />
 
-      <button type="submit" disabled={enviando}>
+      <button type="submit" className="btn btn-primary" disabled={enviando}>
         {enviando ? "Enviando..." : "Enviar reseña"}
       </button>
 
