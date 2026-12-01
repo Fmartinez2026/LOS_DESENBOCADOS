@@ -11,8 +11,11 @@ import NoEncontrada from "./paginas/NoEncontrada.jsx";
 function App() {
   return (
     <>
+      <a className="skip-link" href="#contenido-principal">
+        Saltar al contenido
+      </a>
       <Encabezado />
-      <main>
+      <main id="contenido-principal">
         <AvisoPublicacion />
 
         <Routes>

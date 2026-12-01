@@ -4,9 +4,9 @@ export default function AvisoPublicacion() {
   if (!EN_PUBLICACION) return null;
   return (
     <p className="aviso-publicacion" role="note">
-      Estás viendo la versión publicada. Las rutas y las reseñas vienen de
-      la API propia: funcionan en local y se muestran en el Demo Day. La
-      información externa sí está en vivo.
+      Estás viendo la versión publicada. Las rutas y reseñas requieren una API
+      propia publicada y configurada con VITE_API_URL; las APIs externas se
+      consultan en vivo.
     </p>
   );
 }

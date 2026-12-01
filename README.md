@@ -1,115 +1,119 @@
-# LOS_DESENBOCADOS
-proyecto de frontendLOS_DESENBOCADOS
+# Los Desenvocados — Ecorutas La Araucanía
 
-| Nombre | Rol ágil |
+Proyecto de turismo sostenible para descubrir rutas, biodiversidad y
+emprendimientos locales de La Araucanía.
 
-|Omar Grimaldy|SM|
-|Juan Ramos| QA|
-|Francisco Martinez|Dev|
-|Fabian Neira|PO|
------------------------------------------------------
+## Enlaces
 
-Proyecto de Desarrollo de Frontend orientado al turismo
-sostenible en La Araucanía.
+- Repositorio: [Fmartinez2026/LOS_DESENBOCADOS](https://github.com/Fmartinez2026/LOS_DESENBOCADOS)
+- Sitio estático: [GitHub Pages](https://fmartinez2026.github.io/LOS_DESENBOCADOS/)
+- Aplicación React: [Ecorutas](https://fmartinez2026.github.io/LOS_DESENBOCADOS/aplicacion/)
 
-La aplicación permite explorar rutas turísticas, senderos,
-emprendimientos locales, reseñas y biodiversidad de la zona,
-promoviendo un turismo accesible y sostenible.
+## Equipo
 
-## Tecnologías utilizadas
+| Integrante | Rol |
+|---|---|
+| Omar Grimaldy | Scrum Master |
+| Juan Ramos | QA |
+| Francisco Martinez | Developer |
+| Fabian Neira | Product Owner |
 
-- HTML5
-- CSS3
-- JavaScript
-- React
-- Vite
-- React Router
-- JSON Server
-- Git y GitHub
+## Requisitos
 
-## Cómo ejecutar el proyecto
+- Node.js compatible con la versión de Vite del proyecto.
+- npm.
+
+## Instalación y ejecución local
 
 Desde la raíz del repositorio:
 
-    cd app
-    npm install
+```sh
+cd app
+npm ci
+```
 
-Terminal 1 - API propia:
+Inicia cada proceso en una terminal separada, ambas ubicadas en `app/`:
 
-    npm run api
+```sh
+npm run api
+```
 
-Terminal 2 - Aplicación React:
+La API JSON Server queda disponible en `http://localhost:3001`.
 
-    npm run dev
+```sh
+npm run dev
+```
 
-## API pública externa
+Vite muestra en la terminal la dirección local de la aplicación.
 
-| Campo | Información |
-|---|---|
-| Nombre | iNaturalist |
-| URL base | https://api.inaturalist.org/v1 |
-| Endpoint | /observations |
-| Autenticación | No requiere |
-| Vista | Inicio |
-| Componente | Biodiversidad.jsx |
-| Utilidad | Conocer especies de flora y fauna observadas cerca de Temuco. |
+## Vistas y persistencia
 
-### Endpoint utilizado
+- **Inicio**: rutas destacadas, clima y observaciones de biodiversidad.
+- **Listado**: búsqueda por nombre y filtros de dificultad.
+- **Detalle**: contenido dinámico en `/rutas/:id`, con reseñas asociadas.
+- **Emprendimientos**: catálogo local filtrable por categoría.
 
-https://api.inaturalist.org/v1/observations?lat=-38.74&lng=-72.60&radius=10&quality_grade=research&photos=true&per_page=6&locale=es
+React Router usa `HashRouter` para permitir recargar vistas internas en GitHub
+Pages sin depender de un fallback del servidor estático. El estado de la
+interfaz se mantiene con `useState`; las cargas de API se realizan con
+`useEffect`.
 
-### Funcionamiento
+JSON Server usa `app/db.json` como persistencia local. Las reseñas se pueden
+crear y eliminar; los cambios sobreviven al refresco mientras se conserve ese
+archivo. La API local **no se despliega en GitHub Pages**. Para servir datos en
+producción, hay que desplegar un backend compatible, habilitar CORS para el
+sitio y definir `VITE_API_URL` con su URL HTTPS antes de compilar. Sin eso, la
+interfaz informa que la API no está disponible y conserva operativas las
+secciones que no dependen de ella.
 
-El componente Biodiversidad.jsx consume la API pública
-de iNaturalist mediante fetch dentro de useEffect.
+## APIs externas
 
-Muestra hasta seis observaciones de flora y fauna en un
-radio de 10 kilómetros alrededor de Temuco.
+Ambas APIs se consultan con `fetch` desde `useEffect`, tienen estados
+independientes de carga y error y no requieren una API key.
 
-Cada observación incluye:
+| Información | API y endpoint | Fuente |
+|---|---|---|
+| Clima actual de Icalma | [Open-Meteo](https://api.open-meteo.com/v1/forecast?latitude=-38.8&longitude=-71.3&current=temperature_2m,wind_speed_10m,weather_code&timezone=America/Santiago) | [Open-Meteo](https://open-meteo.com/) |
+| Observaciones de flora y fauna cerca de Temuco | [iNaturalist API](https://api.inaturalist.org/v1/observations?lat=-38.74&lng=-72.60&radius=10&quality_grade=research&photos=true&per_page=6&locale=es) | [iNaturalist](https://www.inaturalist.org/) |
 
-- Fotografía de la especie.
-- Nombre común.
-- Nombre científico.
-- Fecha de observación.
-- Atribución de la fotografía.
-- Enlace a la observación original.
+Los endpoints externos usan HTTPS; cada sección muestra la fuente de sus
+datos. Las fotografías de observaciones conservan la atribución disponible de
+iNaturalist.
 
-El componente gestiona sus propios estados de carga,
-error y ausencia de resultados, sin afectar el
-funcionamiento del resto de la aplicación.
+## Decisiones de despliegue
 
-### Pruebas realizadas
+- Vite compila con base `/LOS_DESENBOCADOS/aplicacion/` y escribe directamente
+  en la carpeta versionada `aplicacion/`.
+- `HashRouter` mantiene cada URL de vista bajo el subdirectorio del proyecto y
+  evita respuestas 404 al recargar.
+- La página estática raíz enlaza a `./aplicacion/`.
+- La API propia es local; solo se puede usar desde producción configurando una
+  API HTTPS desplegada mediante `VITE_API_URL`.
 
-| Prueba | Resultado |
-|---|---|
-| Respuesta HTTP | 200 OK |
-| CORS | Exitoso |
-| Observaciones disponibles durante la prueba | 6785 |
-| Observaciones recibidas | 6 |
-| Visualización de datos | Correcta |
-| Bloqueo de petición externa | Correcto |
-| Manejo de errores | Correcto |
-| Funcionamiento del resto de la vista | Correcto |
+## Build y sincronización de `aplicacion/`
 
-Fuente de información: https://www.inaturalist.org/
+Para regenerar los archivos publicados con el último código de `main`:
 
-## Estado del proyecto
+```sh
+git switch main
+git pull --ff-only origin main
+cd app
+npm ci
+npm run build
+cd ..
+git status --short
+git add aplicacion
+git commit -m "build: update GitHub Pages app"
+git push origin main
+```
 
-- Sprint actual: Sprint 3.
-- API propia integrada.
-- API pública externa integrada.
-- Publicación en GitHub Pages en preparación.
+`npm run build` limpia y vuelve a generar `../aplicacion`; no copies archivos
+manualmente. Comprueba el diff y que solo incluya el build esperado antes de
+confirmar.
 
-## Tablero Kanban
+Para validar antes del merge, desde `app/`:
 
-https://trello.com/b/6a7dd26b8e693ac4aff6612d/losdesenbocados
-
-
-## Enlace de despliegue
-
-- [Sitio web estático](https://fmartinez2026.github.io/LOS_DESENBOCADOS/)
-- [Aplicación React](https://fmartinez2026.github.io/LOS_DESENBOCADOS/aplicacion/)
-
-Aplicación publicada mediante GitHub Pages.
-
+```sh
+npm run lint
+npm run build
+```

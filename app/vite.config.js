@@ -3,7 +3,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react()],
-  base: "./",
+  base: "/LOS_DESENBOCADOS/aplicacion/",
   build: {
     outDir: "../aplicacion",
     emptyOutDir: true,
