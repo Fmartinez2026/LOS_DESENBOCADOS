@@ -18,10 +18,9 @@ export default function Resenas({ rutaId }) {
       setError("");
 
       try {
-        const respuesta = await fetchApi(
-          `/resenas?rutaId=${rutaId}`,
-          { signal: controlador.signal }
-        );
+        const respuesta = await fetchApi(`/resenas?rutaId=${rutaId}`, {
+          signal: controlador.signal,
+        });
 
         if (!respuesta.ok) {
           throw new Error(`Error HTTP ${respuesta.status}`);
@@ -65,15 +64,34 @@ export default function Resenas({ rutaId }) {
 
       setActualizacion((valor) => valor + 1);
     } catch {
-      setErrorEliminar("No se pudo eliminar la reseña. Revisa que la API esté activa.");
+      setErrorEliminar(
+        "No se pudo eliminar la reseña. Revisa que la API esté activa."
+      );
     } finally {
       setEliminandoId(null);
     }
   }
 
+  const sumaCalificaciones = resenas.reduce(
+    (total, resena) => total + Number(resena.calificacion || 0),
+    0
+  );
+
+  const promedio =
+    resenas.length > 0
+      ? (sumaCalificaciones / resenas.length).toFixed(1)
+      : null;
+
   return (
     <section className="resenas" aria-label="Reseñas de la ruta">
       <h2>Reseñas de visitantes</h2>
+
+      {!cargando && !error && promedio !== null && (
+        <p className="resumen-resenas" role="status">
+          <strong>Promedio:</strong> {promedio} / 5 ({resenas.length}{" "}
+          {resenas.length === 1 ? "reseña" : "reseñas"})
+        </p>
+      )}
 
       <FormularioResena
         rutaId={rutaId}
@@ -94,8 +112,7 @@ export default function Resenas({ rutaId }) {
         resenas.map((resena) => (
           <article className="resena" key={resena.id}>
             <p>
-              <strong>Calificación:</strong>{" "}
-              {resena.calificacion}/5
+              <strong>Calificación:</strong> {resena.calificacion}/5
             </p>
 
             <p>{resena.comentario}</p>

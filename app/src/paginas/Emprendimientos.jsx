@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import ListaEmprendimientos from "../components/ListaEmprendimientos.jsx";
 import { fetchApi } from "../api.js";
@@ -6,6 +5,7 @@ import { fetchApi } from "../api.js";
 export default function Emprendimientos() {
   const [emprendimientos, setEmprendimientos] = useState([]);
   const [categoria, setCategoria] = useState("todas");
+  const [busqueda, setBusqueda] = useState("");
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
 
@@ -14,10 +14,9 @@ export default function Emprendimientos() {
 
     async function cargarEmprendimientos() {
       try {
-        const respuesta = await fetchApi(
-          "/emprendimientos",
-          { signal: controlador.signal }
-        );
+        const respuesta = await fetchApi("/emprendimientos", {
+          signal: controlador.signal,
+        });
 
         if (!respuesta.ok) {
           throw new Error(`Error HTTP ${respuesta.status}`);
@@ -54,12 +53,28 @@ export default function Emprendimientos() {
     ),
   ];
 
-  const emprendimientosFiltrados =
-    categoria === "todas"
-      ? emprendimientos
-      : emprendimientos.filter(
-          (emprendimiento) => emprendimiento.categoria === categoria
+  const busquedaNormalizada = busqueda.trim().toLocaleLowerCase("es");
+
+  const emprendimientosFiltrados = emprendimientos
+    .filter((emprendimiento) =>
+      categoria === "todas" ? true : emprendimiento.categoria === categoria
+    )
+    .filter((emprendimiento) => {
+      if (!busquedaNormalizada) return true;
+      const texto =
+        `${emprendimiento.nombre} ${emprendimiento.descripcion} ${emprendimiento.ubicacion}`.toLocaleLowerCase(
+          "es"
         );
+      return texto.includes(busquedaNormalizada);
+    });
+
+  const hayFiltrosActivos =
+    categoria !== "todas" || busquedaNormalizada !== "";
+
+  function limpiarFiltros() {
+    setCategoria("todas");
+    setBusqueda("");
+  }
 
   return (
     <section className="content-section">
@@ -80,29 +95,61 @@ export default function Emprendimientos() {
           </p>
         ) : (
           <>
-            <div
-              className="filtros"
-              role="group"
-              aria-label="Filtrar emprendimientos por categoría"
-            >
-              <button
-                type="button"
-                aria-pressed={categoria === "todas"}
-                onClick={() => setCategoria("todas")}
+            <div className="controles-catalogo">
+              <div
+                className="filtros"
+                role="group"
+                aria-label="Filtrar emprendimientos por categoría"
               >
-                Todas
-              </button>
-
-              {categorias.map((valor) => (
                 <button
-                  key={valor}
                   type="button"
-                  aria-pressed={categoria === valor}
-                  onClick={() => setCategoria(valor)}
+                  aria-pressed={categoria === "todas"}
+                  onClick={() => setCategoria("todas")}
                 >
-                  {valor}
+                  Todas
                 </button>
-              ))}
+
+                {categorias.map((valor) => (
+                  <button
+                    key={valor}
+                    type="button"
+                    aria-pressed={categoria === valor}
+                    onClick={() => setCategoria(valor)}
+                  >
+                    {valor}
+                  </button>
+                ))}
+              </div>
+
+              <div className="buscador-inline">
+                <label htmlFor="buscar-emprendimiento">
+                  Buscar por nombre, servicio o comuna
+                </label>
+                <input
+                  id="buscar-emprendimiento"
+                  type="search"
+                  className="form-input"
+                  placeholder="Ej. Pucón, cabañas, gastronomía..."
+                  value={busqueda}
+                  onChange={(e) => setBusqueda(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="resumen-catalogo">
+              <p role="status">
+                Mostrando {emprendimientosFiltrados.length} de{" "}
+                {emprendimientos.length} emprendimientos
+              </p>
+              {hayFiltrosActivos && (
+                <button
+                  type="button"
+                  className="btn btn-limpiar"
+                  onClick={limpiarFiltros}
+                >
+                  Limpiar filtros
+                </button>
+              )}
             </div>
 
             <ListaEmprendimientos
