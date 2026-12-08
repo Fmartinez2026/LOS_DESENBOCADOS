@@ -607,11 +607,67 @@ summary:focus-visible {
   align-self: flex-start;
 }
 
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.usuario-navbar {
+  max-width: 16rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.error-navbar {
+  color: #fecaca;
+  font-size: 0.8rem;
+}
+
+.acceso-panel {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--bg-panel);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+.acceso-panel .section-header {
+  margin-bottom: 1.5rem;
+}
+
+.acceso-form {
+  margin-top: 0;
+}
+
+.acceso-form button[type="submit"] {
+  align-self: stretch;
+}
+
+.acceso-alternar {
+  color: var(--text-muted);
+}
+
+.acceso-enlace {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 @media (max-width: 768px) {
   .navbar {
     height: auto;
     min-height: 4.5rem;
     padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .nav-links {
@@ -620,6 +676,11 @@ summary:focus-visible {
     justify-content: center;
     gap: 0.75rem 1.25rem;
     width: 100%;
+  }
+
+  .nav-auth {
+    justify-content: center;
+    flex-wrap: wrap;
   }
 
   .hero-section {

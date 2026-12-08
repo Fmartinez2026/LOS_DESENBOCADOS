@@ -53,7 +53,7 @@
             <a href="#contacto">Contacto</a>
             <a href="./aplicacion/">Aplicación</a>
         </nav>
-        <button onclick="openModal('modal-login')" class="btn btn-primary">Acceder</button>
+        <a href="./aplicacion/#/acceso" class="btn btn-primary">Iniciar sesión</a>
     </header>
 
     <main id="contenido-principal">
@@ -102,13 +102,13 @@
                         </button>
                     </li>
                     <li>
-                        <button type="button" onclick="openModal('modal-login')" class="action-card">
+                        <a href="./aplicacion/#/acceso" class="action-card">
                             <div class="action-icon">🔑</div>
                             <div class="action-info">
                                 <strong>Ingresar</strong>
                                 <span>Accede a tu cuenta</span>
                             </div>
-                        </button>
+                        </a>
                     </li>
                 </ul>
             </aside>
@@ -272,22 +272,6 @@
          VENTANAS MODALES
          ============================================================ -->
     
-    <div id="modal-login" class="modal-overlay" aria-hidden="true">
-        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-login-title">
-            <button type="button" class="modal-close" aria-label="Cerrar inicio de sesión" onclick="closeModal('modal-login')"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-            <div class="modal-header">
-                <i class="fa-solid fa-key"></i>
-                <h3 id="modal-login-title">Iniciar Sesión</h3>
-                <p>Accede para gestionar tus ecorutas.</p>
-            </div>
-            <form onsubmit="handleForm(event, 'modal-login', '¡Sesión iniciada con éxito!')">
-                <div class="form-group"><label for="login-correo">Correo Electrónico</label><input id="login-correo" type="email" class="form-input" required placeholder="usuario@araucania.cl"></div>
-                <div class="form-group"><label for="login-clave">Contraseña</label><input id="login-clave" type="password" class="form-input" required placeholder="••••••••"></div>
-                <button type="submit" class="btn btn-primary btn-full">Ingresar</button>
-            </form>
-        </div>
-    </div>
-
     <div id="modal-publicar" class="modal-overlay" aria-hidden="true">
         <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-publicar-title">
             <button type="button" class="modal-close" aria-label="Cerrar formulario de publicación" onclick="closeModal('modal-publicar')"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>

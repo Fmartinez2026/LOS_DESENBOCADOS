@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import ListaRutas from "../components/ListaRutas.jsx";
-import { fetchApi } from "../api.js";
+import { ErrorConexionApi, fetchApi } from "../api.js";
 import { useSearchParams } from "react-router";
 
 export default function Rutas() {
@@ -34,7 +34,9 @@ export default function Rutas() {
       } catch (err) {
         if (err.name !== "AbortError") {
           setError(
-            "No se pudieron cargar las rutas. Inicia la API con npm run api o configura la API publicada."
+            err instanceof ErrorConexionApi
+              ? err.message
+              : "No se pudieron cargar las rutas. Inicia la API con npm run api o configura la API publicada."
           );
         }
       } finally {

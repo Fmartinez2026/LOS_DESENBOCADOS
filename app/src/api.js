@@ -6,6 +6,13 @@ const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:3001").replac
 );
 const TIEMPO_MAXIMO_ESPERA_MS = 90_000;
 
+export class ErrorConexionApi extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "ErrorConexionApi";
+  }
+}
+
 export async function fetchApi(path, options = {}) {
   if (EN_PUBLICACION && !API_URL.startsWith("https://")) {
     throw new Error(
@@ -43,13 +50,13 @@ export async function fetchApi(path, options = {}) {
     }
 
     if (tiempoAgotado) {
-      throw new Error(
+      throw new ErrorConexionApi(
         "La API está tardando demasiado en responder. Puede estar iniciándose; intenta nuevamente en unos momentos."
       );
     }
 
     if (error instanceof TypeError) {
-      throw new Error(
+      throw new ErrorConexionApi(
         "No se pudo conectar con la API. Revisa tu conexión y que el servidor esté disponible."
       );
     }

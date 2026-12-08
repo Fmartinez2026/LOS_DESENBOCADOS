@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import ListaEmprendimientos from "../components/ListaEmprendimientos.jsx";
-import { fetchApi } from "../api.js";
+import { ErrorConexionApi, fetchApi } from "../api.js";
 
 export default function Emprendimientos() {
   const [emprendimientos, setEmprendimientos] = useState([]);
@@ -32,7 +32,9 @@ export default function Emprendimientos() {
       } catch (err) {
         if (err.name !== "AbortError") {
           setError(
-            "No se pudieron cargar los emprendimientos. Inicia la API con npm run api o configura la API publicada."
+            err instanceof ErrorConexionApi
+              ? err.message
+              : "No se pudieron cargar los emprendimientos. Inicia la API con npm run api o configura la API publicada."
           );
         }
       } finally {

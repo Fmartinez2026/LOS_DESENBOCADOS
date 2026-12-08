@@ -7,6 +7,7 @@ import Rutas from "./paginas/Rutas.jsx";
 import DetalleRuta from "./paginas/DetalleRuta.jsx";
 import Emprendimientos from "./paginas/Emprendimientos.jsx";
 import NoEncontrada from "./paginas/NoEncontrada.jsx";
+import Acceso from "./paginas/Acceso.jsx";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
           <Route path="/rutas" element={<Rutas />} />
           <Route path="/rutas/:id" element={<DetalleRuta />} />
           <Route path="/emprendimientos" element={<Emprendimientos />} />
+          <Route path="/acceso" element={<Acceso />} />
           <Route path="*" element={<NoEncontrada />} />
         </Routes>
       </main>
