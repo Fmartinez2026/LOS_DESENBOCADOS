@@ -48,11 +48,11 @@ Vite muestra en la terminal la dirección local de la aplicación.
 
 ## Vistas y persistencia
 
-- **Inicio**: rutas destacadas, clima y observaciones de biodiversidad.
-- **Listado**: búsqueda por nombre y filtros de dificultad.
-- **Detalle**: contenido dinámico en `/rutas/:id`, con reseñas asociadas.
-- **Emprendimientos**: catálogo local filtrable por categoría.
-
+- **Inicio:** rutas destacadas, clima actual y observaciones de biodiversidad.
+- **Listado de rutas:** búsqueda por nombre, filtros por dificultad y accesibilidad, ordenamiento por distancia, contador de resultados y limpieza de filtros.
+- **Detalle de ruta:** contenido dinámico mediante `/rutas/:id`, información del sendero y reseñas asociadas.
+- **Reseñas:** creación, eliminación, promedio dinámico de calificaciones y cantidad de reseñas.
+- **Emprendimientos:** catálogo local con filtros por categoría, búsqueda por nombre, descripción y ubicación, contador de resultados y limpieza de filtros.
 React Router usa `HashRouter` para permitir recargar vistas internas en GitHub
 Pages sin depender de un fallback del servidor estático. El estado de la
 interfaz se mantiene con `useState`; las cargas de API se realizan con
