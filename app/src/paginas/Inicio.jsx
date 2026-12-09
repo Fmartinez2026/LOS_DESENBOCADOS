@@ -10,11 +10,15 @@ export default function Inicio() {
   const [rutas, setRutas] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
+  const [recargar, setRecargar] = useState(0);
 
   useEffect(() => {
     const controlador = new AbortController();
 
     async function cargarRutas() {
+      setCargando(true);
+      setError("");
+
       try {
         const respuesta = await fetchApi("/rutas", {
           signal: controlador.signal,
@@ -49,7 +53,10 @@ export default function Inicio() {
     cargarRutas();
 
     return () => controlador.abort();
-  }, []);
+  }, [recargar]);
+
+  const totalRutas = rutas.length;
+  const rutasAccesibles = rutas.filter((ruta) => Boolean(ruta.accesible)).length;
 
   return (
     <>
@@ -63,11 +70,26 @@ export default function Inicio() {
           Cargando rutas...
         </p>
       ) : error ? (
-        <p className="estado error" role="alert">
-          {error}
-        </p>
+        <div className="estado error" role="alert">
+          <p>{error}</p>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => setRecargar((valor) => valor + 1)}
+          >
+            Reintentar carga
+          </button>
+        </div>
       ) : (
-        <ListaRutas rutas={rutas.slice(0, 3)} />
+        <>
+          <p className="resumen-inicio" role="status">
+            <strong>{totalRutas}</strong>{" "}
+            {totalRutas === 1 ? "ruta disponible" : "rutas disponibles"} en la
+            región · <strong>{rutasAccesibles}</strong>{" "}
+            {rutasAccesibles === 1 ? "accesible" : "accesibles"}
+          </p>
+          <ListaRutas rutas={rutas.slice(0, 3)} />
+        </>
       )}
 
       <Link to="/rutas" className="btn btn-primary boton-todas-rutas">
@@ -75,7 +97,7 @@ export default function Inicio() {
       </Link>
 
       <Clima />
-      <Biodiversidad/>
+      <Biodiversidad />
     </>
   );
 }
