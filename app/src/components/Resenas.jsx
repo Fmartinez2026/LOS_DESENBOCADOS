@@ -1,8 +1,11 @@
 import FormularioResena from "./FormularioResena.jsx";
 import { useEffect, useState } from "react";
-import { fetchApi } from "../api.js";
+import { ErrorConexionApi, fetchApi } from "../api.js";
+import { Link } from "react-router";
+import { useAuth } from "../context/auth-context.js";
 
 export default function Resenas({ rutaId }) {
+  const { usuario, cargandoAuth } = useAuth();
   const [resenas, setResenas] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
@@ -18,10 +21,9 @@ export default function Resenas({ rutaId }) {
       setError("");
 
       try {
-        const respuesta = await fetchApi(
-          `/resenas?rutaId=${rutaId}`,
-          { signal: controlador.signal }
-        );
+        const respuesta = await fetchApi(`/resenas?rutaId=${rutaId}`, {
+          signal: controlador.signal,
+        });
 
         if (!respuesta.ok) {
           throw new Error(`Error HTTP ${respuesta.status}`);
@@ -36,7 +38,11 @@ export default function Resenas({ rutaId }) {
         setResenas(datos);
       } catch (err) {
         if (err.name !== "AbortError") {
-          setError("No se pudieron cargar las reseñas.");
+          setError(
+            err instanceof ErrorConexionApi
+              ? err.message
+              : "No se pudieron cargar las reseñas."
+          );
         }
       } finally {
         if (!controlador.signal.aborted) {
@@ -50,12 +56,32 @@ export default function Resenas({ rutaId }) {
     return () => controlador.abort();
   }, [rutaId, actualizacion]);
 
-  async function eliminarResena(id) {
+  function perteneceAlUsuario(resena) {
+    if (!usuario) return false;
+    if (resena.userId && resena.userId === usuario.id) return true;
+
+    const correoResena = String(resena.correoAutor || "")
+      .trim()
+      .toLocaleLowerCase("es");
+    const correoUsuario = String(usuario.email || "")
+      .trim()
+      .toLocaleLowerCase("es");
+
+    return Boolean(correoResena && correoUsuario === correoResena);
+  }
+
+  async function eliminarResena(resena) {
     setErrorEliminar("");
-    setEliminandoId(id);
+
+    if (!perteneceAlUsuario(resena)) {
+      setErrorEliminar("Solo puedes eliminar reseñas de tu propia cuenta.");
+      return;
+    }
+
+    setEliminandoId(resena.id);
 
     try {
-      const respuesta = await fetchApi(`/resenas/${id}`, {
+      const respuesta = await fetchApi(`/resenas/${resena.id}`, {
         method: "DELETE",
       });
 
@@ -64,21 +90,53 @@ export default function Resenas({ rutaId }) {
       }
 
       setActualizacion((valor) => valor + 1);
-    } catch {
-      setErrorEliminar("No se pudo eliminar la reseña. Revisa que la API esté activa.");
+    } catch (err) {
+      setErrorEliminar(
+        err instanceof ErrorConexionApi
+          ? err.message
+          : "No se pudo eliminar la reseña. Revisa que la API esté activa."
+      );
     } finally {
       setEliminandoId(null);
     }
   }
 
+  const sumaCalificaciones = resenas.reduce(
+    (total, resena) => total + Number(resena.calificacion || 0),
+    0
+  );
+
+  const promedio =
+    resenas.length > 0
+      ? (sumaCalificaciones / resenas.length).toFixed(1)
+      : null;
+
   return (
     <section className="resenas" aria-label="Reseñas de la ruta">
       <h2>Reseñas de visitantes</h2>
 
-      <FormularioResena
-        rutaId={rutaId}
-        onCreada={() => setActualizacion((valor) => valor + 1)}
-      />
+      {!cargando && !error && promedio !== null && (
+        <p className="resumen-resenas" role="status">
+          <strong>Promedio:</strong> {promedio} / 5 ({resenas.length}{" "}
+          {resenas.length === 1 ? "reseña" : "reseñas"})
+        </p>
+      )}
+
+      {cargandoAuth ? (
+        <p className="estado" role="status">
+          Comprobando sesión...
+        </p>
+      ) : usuario ? (
+        <FormularioResena
+          rutaId={rutaId}
+          onCreada={() => setActualizacion((valor) => valor + 1)}
+        />
+      ) : (
+        <p className="estado">
+          Para publicar una reseña,{" "}
+          <Link to="/acceso">inicia sesión o crea una cuenta</Link>.
+        </p>
+      )}
 
       {cargando ? (
         <p className="estado" role="status">
@@ -94,27 +152,34 @@ export default function Resenas({ rutaId }) {
         resenas.map((resena) => (
           <article className="resena" key={resena.id}>
             <p>
-              <strong>Calificación:</strong>{" "}
-              {resena.calificacion}/5
+              <strong>Calificación:</strong> {resena.calificacion}/5
             </p>
 
             <p>{resena.comentario}</p>
+
+            {resena.autor && (
+              <p>
+                <small>Publicado por {resena.autor}</small>
+              </p>
+            )}
 
             <p>
               <small>Fecha: {resena.fecha}</small>
             </p>
 
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={eliminandoId !== null}
-              onClick={() => eliminarResena(resena.id)}
-              aria-label={`Eliminar reseña ${resena.id}`}
-            >
-              {eliminandoId === resena.id
-                ? "Eliminando..."
-                : "Eliminar reseña"}
-            </button>
+            {perteneceAlUsuario(resena) && (
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={eliminandoId !== null}
+                onClick={() => eliminarResena(resena)}
+                aria-label={`Eliminar reseña ${resena.id}`}
+              >
+                {eliminandoId === resena.id
+                  ? "Eliminando..."
+                  : "Eliminar reseña"}
+              </button>
+            )}
           </article>
         ))
       )}

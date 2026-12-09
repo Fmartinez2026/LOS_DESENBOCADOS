@@ -1,0 +1,52 @@
+name: Compilar aplicación
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "app/**"
+
+permissions:
+  contents: write
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Configurar URL de la API si está definida
+        if: ${{ vars.VITE_API_URL != '' }}
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+        run: echo "VITE_API_URL=$VITE_API_URL" >> "$GITHUB_ENV"
+
+      - name: Instalar, validar y compilar
+        working-directory: app
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Publicar carpeta aplicacion
+        run: |
+          if [ -z "$(git status --porcelain -- aplicacion/)" ]; then
+            echo "La carpeta aplicacion/ no tiene cambios."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add aplicacion/
+          git commit -m "build: actualizar aplicacion [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

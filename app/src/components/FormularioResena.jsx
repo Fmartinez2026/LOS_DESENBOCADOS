@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { fetchApi } from "../api.js";
+import { ErrorConexionApi, fetchApi } from "../api.js";
+import { useAuth } from "../context/auth-context.js";
 
 export default function FormularioResena({ rutaId, onCreada }) {
+  const { usuario } = useAuth();
   const [calificacion, setCalificacion] = useState("");
   const [comentario, setComentario] = useState("");
   const [error, setError] = useState("");
@@ -12,6 +14,11 @@ export default function FormularioResena({ rutaId, onCreada }) {
     evento.preventDefault();
     setError("");
     setMensaje("");
+
+    if (!usuario) {
+      setError("Debes iniciar sesión para publicar una reseña.");
+      return;
+    }
 
     const nota = Number(calificacion);
     if (!comentario.trim() || !Number.isInteger(nota) || nota < 1 || nota > 5) {
@@ -29,6 +36,8 @@ export default function FormularioResena({ rutaId, onCreada }) {
           calificacion: nota,
           comentario: comentario.trim(),
           fecha: new Date().toISOString().slice(0, 10),
+          autor: usuario.user_metadata?.nombre?.trim() || usuario.email || "Usuario",
+          userId: usuario.id,
         }),
       });
       if (respuesta.status !== 201) {
@@ -39,8 +48,12 @@ export default function FormularioResena({ rutaId, onCreada }) {
       setCalificacion("");
       setComentario("");
       setMensaje("Reseña enviada");
-    } catch {
-      setError("No se pudo enviar la reseña. Inicia la API con npm run api.");
+    } catch (err) {
+      setError(
+        err instanceof ErrorConexionApi
+          ? err.message
+          : "No se pudo enviar la reseña. Inicia la API con npm run api."
+      );
     } finally {
       setEnviando(false);
     }

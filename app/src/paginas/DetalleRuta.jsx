@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { fetchApi } from "../api.js";
+import { ErrorConexionApi, fetchApi } from "../api.js";
 import Resenas from "../components/Resenas.jsx";
 
 export default function DetalleRuta() {
@@ -40,7 +40,9 @@ export default function DetalleRuta() {
       } catch (err) {
         if (err.name !== "AbortError") {
           setError(
-            "No se pudo cargar la ruta. Inicia la API con npm run api o configura la API publicada."
+            err instanceof ErrorConexionApi
+              ? err.message
+              : "No se pudo cargar la ruta. Inicia la API con npm run api o configura la API publicada."
           );
         }
       } finally {

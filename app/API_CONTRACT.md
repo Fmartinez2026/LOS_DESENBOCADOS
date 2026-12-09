@@ -28,7 +28,9 @@ Ejemplo de cuerpo para crear una reseña:
   "rutaId": 1,
   "calificacion": 5,
   "comentario": "Una experiencia muy agradable.",
-  "fecha": "2026-11-18"
+  "fecha": "2026-11-18",
+  "autor": "Nombre de usuario",
+  "userId": "id-del-usuario-supabase"
 }
 ```
 
@@ -60,5 +62,15 @@ interface Resena {
   calificacion: number;
   comentario: string;
   fecha: string;
+  autor: string;
+  userId: string;
+  correoAutor?: string;
 }
 ```
+
+La lectura de reseñas es pública. La interfaz solo muestra el formulario a
+usuarios autenticados y permite eliminar reseñas cuyo `userId` o `correoAutor`
+coincida con su cuenta. Las nuevas reseñas guardan el `userId` y el nombre
+visible, evitando almacenar el correo como campo adicional. JSON Server no
+verifica la sesión ni aplica autorización en el endpoint `DELETE`; esta
+comprobación de cliente no protege la API frente a solicitudes directas.

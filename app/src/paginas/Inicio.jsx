@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import BannerPrincipal from "../components/BannerPrincipal.jsx";
 import ListaRutas from "../components/ListaRutas.jsx";
-import { fetchApi } from "../api.js";
+import { ErrorConexionApi, fetchApi } from "../api.js";
 import Biodiversidad from "../components/Biodiversidad.jsx";
 import Clima from "../components/Clima.jsx";
 
@@ -38,7 +38,9 @@ export default function Inicio() {
       } catch (err) {
         if (err.name !== "AbortError") {
           setError(
-            "No se pudieron cargar las rutas. Inicia la API con npm run api o configura la API publicada."
+            err instanceof ErrorConexionApi
+              ? err.message
+              : "No se pudieron cargar las rutas. Inicia la API con npm run api o configura la API publicada."
           );
         }
       } finally {

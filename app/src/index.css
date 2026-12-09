@@ -607,11 +607,67 @@ summary:focus-visible {
   align-self: flex-start;
 }
 
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.usuario-navbar {
+  max-width: 16rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.error-navbar {
+  color: #fecaca;
+  font-size: 0.8rem;
+}
+
+.acceso-panel {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 2rem;
+  background: var(--bg-panel);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+.acceso-panel .section-header {
+  margin-bottom: 1.5rem;
+}
+
+.acceso-form {
+  margin-top: 0;
+}
+
+.acceso-form button[type="submit"] {
+  align-self: stretch;
+}
+
+.acceso-alternar {
+  color: var(--text-muted);
+}
+
+.acceso-enlace {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 @media (max-width: 768px) {
   .navbar {
     height: auto;
     min-height: 4.5rem;
     padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .nav-links {
@@ -620,6 +676,11 @@ summary:focus-visible {
     justify-content: center;
     gap: 0.75rem 1.25rem;
     width: 100%;
+  }
+
+  .nav-auth {
+    justify-content: center;
+    flex-wrap: wrap;
   }
 
   .hero-section {
@@ -648,5 +709,78 @@ summary:focus-visible {
   .clima {
     margin: 1.5rem auto;
     padding: 1rem;
+  }
+}
+
+
+/* ============================================================
+   CONTROLES DE CATÁLOGO Y PROMEDIO DE RESEÑAS
+   ============================================================ */
+.controles-catalogo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.controles-catalogo .filtros {
+  margin-bottom: 0;
+}
+
+.selector-orden,
+.buscador-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: min(100%, 16rem);
+  flex: 0 1 18rem;
+}
+
+.selector-orden label,
+.buscador-inline label {
+  font-size: 0.85rem;
+  color: #e5e7eb;
+}
+
+.resumen-catalogo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+  color: #e5e7eb;
+  font-size: 0.95rem;
+}
+
+.btn-limpiar {
+  padding: 0.5rem 1.1rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn-limpiar:hover {
+  background: #963b17;
+  border-color: #963b17;
+}
+
+.resumen-resenas {
+  margin: 0.75rem 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #ffffff;
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .selector-orden,
+  .buscador-inline {
+    flex: 1 1 100%;
+    width: 100%;
   }
 }
